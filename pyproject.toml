@@ -1,0 +1,37 @@
+[project]
+name = "deliberate"
+version = "0.1.0"
+description = "An AI city hall: a Mayor orchestrator, eight domain experts, and a structured deliberation."
+requires-python = ">=3.11"
+dependencies = [
+    # OpenAI-compatible client. Points at any open-source serving stack:
+    # vLLM, Ollama, llama.cpp server, TGI, Together, Groq, Fireworks, OpenRouter.
+    "openai>=1.55",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "httpx>=0.27",
+    "python-dotenv>=1.0",
+    "tenacity>=9.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.7", "respx>=0.21"]
+# Local inference without an external server.
+local = ["huggingface-hub>=0.26"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cityhall"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]

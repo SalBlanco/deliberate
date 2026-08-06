@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.env
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+
+# Cached source pulls and generated transcripts
+data/cache/
+data/sessions/
