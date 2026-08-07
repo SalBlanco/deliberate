@@ -82,10 +82,10 @@ textarea,
   );
 }
 
-/* Chatbox: ~60 characters wide per line */
-.chatbox-60ch {
+/* Chatbox: ~50 characters wide per line */
+.chatbox-line {
   width: 100%;
-  max-width: 60ch;
+  max-width: 50ch;
   font-family: var(--font-calibri);
   text-transform: none;
   letter-spacing: normal;

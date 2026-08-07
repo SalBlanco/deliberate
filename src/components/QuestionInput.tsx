@@ -5,17 +5,24 @@ import { Send } from "lucide-react";
 import { useState } from "react";
 import { EXAMPLE_PROMPTS } from "@/lib/mock-data";
 
-/** Soft-wrap so no line exceeds maxChars (default 60). */
-function wrapAtChars(value: string, maxChars = 60): string {
-  return value
+const MAX_QUERY_CHARS = 500;
+const MAX_LINE_CHARS = 50;
+
+/** Soft-wrap so no line exceeds maxChars, then cap total length. */
+function formatQuery(
+  value: string,
+  maxLine = MAX_LINE_CHARS,
+  maxTotal = MAX_QUERY_CHARS,
+): string {
+  const wrapped = value
     .split("\n")
     .map((line) => {
-      if (line.length <= maxChars) return line;
+      if (line.length <= maxLine) return line;
       const chunks: string[] = [];
       let remaining = line;
-      while (remaining.length > maxChars) {
-        let breakAt = remaining.lastIndexOf(" ", maxChars);
-        if (breakAt <= 0) breakAt = maxChars;
+      while (remaining.length > maxLine) {
+        let breakAt = remaining.lastIndexOf(" ", maxLine);
+        if (breakAt <= 0) breakAt = maxLine;
         chunks.push(remaining.slice(0, breakAt));
         remaining = remaining.slice(breakAt).replace(/^\s+/, "");
       }
@@ -23,6 +30,12 @@ function wrapAtChars(value: string, maxChars = 60): string {
       return chunks.join("\n");
     })
     .join("\n");
+
+  return wrapped.slice(0, maxTotal);
+}
+
+function charCount(value: string) {
+  return value.length;
 }
 
 interface QuestionOverlayProps {
@@ -54,7 +67,7 @@ export function QuestionOverlay({ visible, onSubmit }: QuestionOverlayProps) {
                 setValue("");
               }
             }}
-            className="w-full max-w-[60ch] px-4"
+            className="w-full max-w-[50ch] px-4"
           >
             <label
               htmlFor="question-overlay"
@@ -66,12 +79,12 @@ export function QuestionOverlay({ visible, onSubmit }: QuestionOverlayProps) {
               <textarea
                 id="question-overlay"
                 name="question"
-                rows={4}
+                rows={6}
+                maxLength={MAX_QUERY_CHARS}
                 value={value}
-                onChange={(e) => setValue(wrapAtChars(e.target.value, 60))}
+                onChange={(e) => setValue(formatQuery(e.target.value))}
                 placeholder="What can be built on this vacant parcel?"
-                className="chatbox-60ch resize-none rounded-2xl border border-gold/40 bg-bg-panel px-4 py-4 pr-14 text-sm text-text-primary placeholder:text-text-muted focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold/40"
-                style={{ maxWidth: "60ch" }}
+                className="chatbox-line resize-none rounded-2xl border border-gold/40 bg-bg-panel px-4 py-4 pr-14 text-sm text-text-primary placeholder:text-text-muted focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold/40"
               />
               <button
                 type="submit"
@@ -81,7 +94,7 @@ export function QuestionOverlay({ visible, onSubmit }: QuestionOverlayProps) {
               </button>
             </div>
             <p className="mt-2 text-center text-[10px] text-gold-dim">
-              60 characters per line
+              {charCount(value)}/{MAX_QUERY_CHARS}
             </p>
             <div className="mt-4 flex flex-wrap justify-center gap-2">
               {EXAMPLE_PROMPTS.map((prompt) => (
@@ -91,7 +104,7 @@ export function QuestionOverlay({ visible, onSubmit }: QuestionOverlayProps) {
                   onClick={() => onSubmit(prompt)}
                   className="rounded-full border border-border bg-bg-elevated px-3 py-1.5 text-xs text-text-muted transition hover:border-gold/40 hover:text-text-primary"
                 >
-                  {prompt.length > 55 ? `${prompt.slice(0, 55)}…` : prompt}
+                  {prompt.length > 45 ? `${prompt.slice(0, 45)}…` : prompt}
                 </button>
               ))}
             </div>
@@ -128,29 +141,29 @@ export function QuestionInputBar({
             setValue("");
           }
         }}
-        className="mx-auto flex max-w-[60ch] gap-3"
+        className="mx-auto flex max-w-[50ch] items-end gap-3"
       >
-        <input
+        <textarea
           name="question"
-          type="text"
+          rows={3}
           disabled={disabled}
+          maxLength={MAX_QUERY_CHARS}
           value={value}
-          maxLength={60}
-          onChange={(e) => setValue(e.target.value.slice(0, 60))}
+          onChange={(e) => setValue(formatQuery(e.target.value))}
           placeholder="Ask about land development or transportation…"
-          className="chatbox-60ch flex-1 rounded-xl border border-gold/40 bg-bg-elevated px-4 py-3 text-sm text-text-primary placeholder:text-text-muted focus:border-gold focus:outline-none disabled:opacity-50"
+          className="chatbox-line flex-1 resize-none rounded-xl border border-gold/40 bg-bg-elevated px-4 py-3 text-sm text-text-primary placeholder:text-text-muted focus:border-gold focus:outline-none disabled:opacity-50"
         />
         <button
           type="submit"
           disabled={disabled}
-          className="flex items-center gap-2 rounded-xl bg-gold px-5 py-3 text-sm font-semibold text-bg-deep transition hover:bg-gold/90 disabled:opacity-50"
+          className="flex shrink-0 items-center gap-2 rounded-xl bg-gold px-5 py-3 text-sm font-semibold text-bg-deep transition hover:bg-gold/90 disabled:opacity-50"
         >
           <Send className="h-4 w-4" />
           Ask
         </button>
       </form>
-      <p className="mx-auto mt-1.5 max-w-[60ch] text-right text-[10px] text-gold-dim">
-        {value.length}/60
+      <p className="mx-auto mt-1.5 max-w-[50ch] text-right text-[10px] text-gold-dim">
+        {charCount(value)}/{MAX_QUERY_CHARS}
       </p>
     </div>
   );
