@@ -1,21 +1,24 @@
-"""Committee wiring and expert behavior."""
+"""Committee roster integrity."""
 
-# registry:
-#   - all 8 domains present, one spec each
-#   - every spec's tool_names exist in tools.definitions
-#   - every spec's source_ids exist in datasources.registry
-#   (these three catch the typo that silently gives an expert no tools)
-#
-# expert.research:
-#   - uncited finding gets demoted or moved to unknowns
-#   - tool failure surfaces in unknowns, does not raise
-#   - hit_iteration_cap -> brief notes incomplete research
-#
-# protocol (text tool mode):
-#   - parses the canonical THOUGHT/TOOL/ARGS shape
-#   - tolerates markdown bolding, missing colon, fenced ARGS
-#   - unparseable twice -> falls back to treating text as final answer
-#
-# debate:
-#   - a round with zero objections is flagged (sycophancy check)
-#   - unresolved[] captures objections nobody conceded
+from __future__ import annotations
+
+from cityhall.council.roster import ROSTER, mandate_table
+from cityhall.research.sources import allowed_domains
+from cityhall.schemas import Domain
+
+
+def test_every_domain_has_a_spec_and_sources():
+    for domain in Domain:
+        assert domain in ROSTER
+        spec = ROSTER[domain]
+        assert spec.title
+        assert spec.mandate
+        assert spec.focus
+        assert spec.lens
+        assert allowed_domains(domain), f"{domain} has an empty allowlist"
+
+
+def test_mandate_table_lists_every_seat():
+    table = mandate_table()
+    for domain in Domain:
+        assert domain.value in table

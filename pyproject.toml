@@ -4,16 +4,16 @@ version = "0.1.0"
 description = "An AI city hall: a Mayor orchestrator, eight domain experts, and a structured deliberation."
 requires-python = ">=3.11"
 dependencies = [
-    # OpenAI-compatible client. Points at any open-source serving stack:
-    # vLLM, Ollama, llama.cpp server, TGI, Together, Groq, Fireworks, OpenRouter.
-    "openai>=1.55",
-    "fastapi>=0.115",
-    "uvicorn[standard]>=0.32",
+    "langgraph>=1.0",
+    "langchain-core>=1.0",
+    "langchain-ollama>=1.0",
+    "langchain-google-genai>=4.0",
+    "ddgs>=9.0",
+    "trafilatura>=2.0",
+    "httpx>=0.27",
     "pydantic>=2.9",
     "pydantic-settings>=2.6",
-    "httpx>=0.27",
     "python-dotenv>=1.0",
-    "tenacity>=9.0",
 ]
 
 [project.optional-dependencies]

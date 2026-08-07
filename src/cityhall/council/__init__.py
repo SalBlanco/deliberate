@@ -1,1 +1,1 @@
-"""The committee: eight domain experts, one module each, plus the shared machinery."""
+"""The committee: eight domain experts defined in roster.py."""
