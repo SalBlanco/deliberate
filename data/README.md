@@ -22,6 +22,15 @@ Nothing here is committed — sizes are large and most of it is
 jurisdiction-specific. Start with the comprehensive plan and the land development
 code; those two carry most questions.
 
+## `map/` — demo geospatial corpus
+
+Curated Hialeah GeoJSON for the interactive site-context map:
+
+- `sites.json` — sample sites matching the UI question chips
+- `hialeah_demo.geojson` — domain layers (zoning, flood, traffic, census, utilities, …)
+
+Served by `/api/map/context` and `/api/map/geojson`. Not live GIS.
+
 ## `cache/` — gitignored
 
 Cached source pulls (ArcGIS, Socrata, web fetches) and the document index. Safe

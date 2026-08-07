@@ -1,0 +1,795 @@
+{
+  "type": "FeatureCollection",
+  "name": "hialeah_demo",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "downtown_parcel-site",
+        "site_id": "downtown_parcel",
+        "domain": "site",
+        "layer": "site",
+        "title": "Subject parcel",
+        "visible_on": "start",
+        "zoning": "R-3",
+        "lot_sqft": 18500,
+        "label": "Vacant downtown parcel"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-80.27845, 25.85745],
+          [-80.27795, 25.85745],
+          [-80.27795, 25.85775],
+          [-80.27845, 25.85775],
+          [-80.27845, 25.85745]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "downtown_parcel-developer",
+        "site_id": "downtown_parcel",
+        "domain": "developer",
+        "layer": "zoning",
+        "title": "Zoning district",
+        "visible_on": "tool",
+        "zoning": "R-3",
+        "max_stories": 4,
+        "by_right": "multifamily",
+        "label": "R-3 Multifamily"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-80.2789, 25.8571],
+          [-80.2775, 25.8571],
+          [-80.2775, 25.8581],
+          [-80.2789, 25.8581],
+          [-80.2789, 25.8571]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "downtown_parcel-environmentalist",
+        "site_id": "downtown_parcel",
+        "domain": "environmentalist",
+        "layer": "flood_heat",
+        "title": "Flood & heat context",
+        "visible_on": "tool",
+        "fema_zone": "X",
+        "heat_island": true,
+        "label": "Outside 100-year floodplain; heat island"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-80.2792, 25.8568],
+          [-80.2772, 25.8568],
+          [-80.2772, 25.8584],
+          [-80.2792, 25.8584],
+          [-80.2792, 25.8568]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "downtown_parcel-transportation",
+        "site_id": "downtown_parcel",
+        "domain": "transportation",
+        "layer": "traffic",
+        "title": "Peak-hour corridor",
+        "visible_on": "tool",
+        "los": "D",
+        "bike_lane_candidate": false,
+        "label": "E 1st Ave peak LOS D"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-80.2782, 25.8565],
+          [-80.2782, 25.8585]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "downtown_parcel-economist",
+        "site_id": "downtown_parcel",
+        "domain": "economist",
+        "layer": "assessment",
+        "title": "Assessment / CRA",
+        "visible_on": "brief",
+        "assessed_value": 420000,
+        "cra": true,
+        "label": "CRA-eligible parcel"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-80.27855, 25.85735],
+          [-80.27785, 25.85735],
+          [-80.27785, 25.85785],
+          [-80.27855, 25.85785],
+          [-80.27855, 25.85735]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "downtown_parcel-attorney",
+        "site_id": "downtown_parcel",
+        "domain": "attorney",
+        "layer": "process",
+        "title": "Design review",
+        "visible_on": "brief",
+        "design_review": true,
+        "rezoning_required": false,
+        "label": "By-right; design review applies"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-80.2782, 25.8576]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "downtown_parcel-resident_advocate",
+        "site_id": "downtown_parcel",
+        "domain": "resident_advocate",
+        "layer": "census",
+        "title": "Census tract context",
+        "visible_on": "tool",
+        "median_income": 38500,
+        "renter_pct": 62,
+        "cost_burdened_pct": 12,
+        "label": "Tract: 62% renters"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-80.2805, 25.8555],
+          [-80.2755, 25.8555],
+          [-80.2755, 25.8595],
+          [-80.2805, 25.8595],
+          [-80.2805, 25.8555]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "downtown_parcel-public_works",
+        "site_id": "downtown_parcel",
+        "domain": "public_works",
+        "layer": "utilities",
+        "title": "Sewer / water",
+        "visible_on": "tool",
+        "sewer_capacity": "upgrade_likely",
+        "water_main": "adequate",
+        "label": "Sewer upgrade likely"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-80.2780, 25.8574]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "downtown_parcel-energy",
+        "site_id": "downtown_parcel",
+        "domain": "energy",
+        "layer": "grid",
+        "title": "Feeder / transformer",
+        "visible_on": "tool",
+        "transformer_load_pct": 78,
+        "storm_resilience": "upgrade_required",
+        "label": "Transformer at 78% load"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-80.2785, 25.8578]
+      }
+    },
+
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "main_street-site",
+        "site_id": "main_street",
+        "domain": "site",
+        "layer": "site",
+        "title": "Corridor focus",
+        "visible_on": "start",
+        "zoning": "C-1",
+        "label": "Palm Ave bike corridor"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-80.2891, 25.8720],
+          [-80.2891, 25.8765]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "main_street-developer",
+        "site_id": "main_street",
+        "domain": "developer",
+        "layer": "zoning",
+        "title": "Corridor zoning",
+        "visible_on": "tool",
+        "zoning": "C-1",
+        "label": "C-1 Commercial corridor"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-80.2898, 25.8720],
+          [-80.2884, 25.8720],
+          [-80.2884, 25.8765],
+          [-80.2898, 25.8765],
+          [-80.2898, 25.8720]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "main_street-environmentalist",
+        "site_id": "main_street",
+        "domain": "environmentalist",
+        "layer": "flood_heat",
+        "title": "Heat corridor",
+        "visible_on": "tool",
+        "fema_zone": "X",
+        "heat_island": true,
+        "label": "High heat-island corridor"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-80.2902, 25.8715],
+          [-80.2880, 25.8715],
+          [-80.2880, 25.8770],
+          [-80.2902, 25.8770],
+          [-80.2902, 25.8715]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "main_street-transportation",
+        "site_id": "main_street",
+        "domain": "transportation",
+        "layer": "traffic",
+        "title": "Bike lane candidate",
+        "visible_on": "tool",
+        "bike_lane_candidate": true,
+        "crash_hotspot": true,
+        "label": "Protected bike lane candidate"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-80.2891, 25.8718],
+          [-80.2891, 25.8768]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "main_street-transportation-crash",
+        "site_id": "main_street",
+        "domain": "transportation",
+        "layer": "crashes",
+        "title": "Crash cluster",
+        "visible_on": "tool",
+        "crashes_3yr": 14,
+        "label": "14 injury crashes (3yr)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-80.2891, 25.8742]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "main_street-economist",
+        "site_id": "main_street",
+        "domain": "economist",
+        "layer": "assessment",
+        "title": "Parking / revenue impact",
+        "visible_on": "brief",
+        "parking_spaces_at_risk": 42,
+        "label": "42 on-street spaces affected"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-80.2895, 25.8735],
+          [-80.2887, 25.8735],
+          [-80.2887, 25.8750],
+          [-80.2895, 25.8750],
+          [-80.2895, 25.8735]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "main_street-attorney",
+        "site_id": "main_street",
+        "domain": "attorney",
+        "layer": "process",
+        "title": "ROW process",
+        "visible_on": "brief",
+        "design_review": false,
+        "label": "Public ROW; commission action"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-80.2891, 25.8742]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "main_street-resident_advocate",
+        "site_id": "main_street",
+        "domain": "resident_advocate",
+        "layer": "census",
+        "title": "Adjacent neighborhoods",
+        "visible_on": "tool",
+        "median_income": 41200,
+        "renter_pct": 48,
+        "label": "Mixed tenure corridor"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-80.2915, 25.8710],
+          [-80.2865, 25.8710],
+          [-80.2865, 25.8775],
+          [-80.2915, 25.8775],
+          [-80.2915, 25.8710]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "main_street-public_works",
+        "site_id": "main_street",
+        "domain": "public_works",
+        "layer": "utilities",
+        "title": "Storm drain work",
+        "visible_on": "tool",
+        "sewer_capacity": "adequate",
+        "label": "Inlet rebuild with lane work"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-80.2893, 25.8738]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "main_street-energy",
+        "site_id": "main_street",
+        "domain": "energy",
+        "layer": "grid",
+        "title": "Street lighting circuit",
+        "visible_on": "tool",
+        "storm_resilience": "ok",
+        "label": "Lighting circuit OK"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-80.2889, 25.8748]
+      }
+    },
+
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "warehouse-site",
+        "site_id": "warehouse",
+        "domain": "site",
+        "layer": "site",
+        "title": "Warehouse parcel",
+        "visible_on": "start",
+        "zoning": "I-1",
+        "lot_sqft": 42000,
+        "label": "Industrial warehouse"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-80.2959, 25.8486],
+          [-80.2949, 25.8486],
+          [-80.2949, 25.8493],
+          [-80.2959, 25.8493],
+          [-80.2959, 25.8486]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "warehouse-developer",
+        "site_id": "warehouse",
+        "domain": "developer",
+        "layer": "zoning",
+        "title": "Industrial zoning",
+        "visible_on": "tool",
+        "zoning": "I-1",
+        "by_right": "industrial",
+        "label": "I-1; housing needs rezoning"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-80.2965, 25.8482],
+          [-80.2943, 25.8482],
+          [-80.2943, 25.8497],
+          [-80.2965, 25.8497],
+          [-80.2965, 25.8482]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "warehouse-environmentalist",
+        "site_id": "warehouse",
+        "domain": "environmentalist",
+        "layer": "flood_heat",
+        "title": "Flood & brownfield context",
+        "visible_on": "tool",
+        "fema_zone": "AE",
+        "heat_island": true,
+        "label": "AE flood zone; prior industrial use"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-80.2968, 25.8478],
+          [-80.2940, 25.8478],
+          [-80.2940, 25.8500],
+          [-80.2968, 25.8500],
+          [-80.2968, 25.8478]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "warehouse-transportation",
+        "site_id": "warehouse",
+        "domain": "transportation",
+        "layer": "traffic",
+        "title": "Truck access route",
+        "visible_on": "tool",
+        "los": "C",
+        "bike_lane_candidate": false,
+        "label": "W 20th St truck route"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-80.2975, 25.8489],
+          [-80.2935, 25.8489]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "warehouse-economist",
+        "site_id": "warehouse",
+        "domain": "economist",
+        "layer": "assessment",
+        "title": "Assessed value",
+        "visible_on": "brief",
+        "assessed_value": 1850000,
+        "label": "Assessed $1.85M"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-80.2960, 25.84855],
+          [-80.2948, 25.84855],
+          [-80.2948, 25.84935],
+          [-80.2960, 25.84935],
+          [-80.2960, 25.84855]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "warehouse-attorney",
+        "site_id": "warehouse",
+        "domain": "attorney",
+        "layer": "process",
+        "title": "Rezoning path",
+        "visible_on": "brief",
+        "rezoning_required": true,
+        "design_review": true,
+        "label": "Rezoning + design review"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-80.2954, 25.8489]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "warehouse-resident_advocate",
+        "site_id": "warehouse",
+        "domain": "resident_advocate",
+        "layer": "census",
+        "title": "Nearby renters",
+        "visible_on": "tool",
+        "median_income": 34200,
+        "renter_pct": 71,
+        "cost_burdened_pct": 28,
+        "label": "71% renters nearby"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-80.2980, 25.8470],
+          [-80.2925, 25.8470],
+          [-80.2925, 25.8510],
+          [-80.2980, 25.8510],
+          [-80.2980, 25.8470]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "warehouse-public_works",
+        "site_id": "warehouse",
+        "domain": "public_works",
+        "layer": "utilities",
+        "title": "Industrial utilities",
+        "visible_on": "tool",
+        "sewer_capacity": "upgrade_required",
+        "water_main": "adequate",
+        "label": "Sewer upgrade for residential"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-80.2951, 25.8487]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "warehouse-energy",
+        "site_id": "warehouse",
+        "domain": "energy",
+        "layer": "grid",
+        "title": "Service upgrade",
+        "visible_on": "tool",
+        "transformer_load_pct": 65,
+        "storm_resilience": "upgrade_required",
+        "label": "Residential service upgrade"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-80.2957, 25.8491]
+      }
+    },
+
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "corner_lot-site",
+        "site_id": "corner_lot",
+        "domain": "site",
+        "layer": "site",
+        "title": "Corner lot",
+        "visible_on": "start",
+        "zoning": "R-1",
+        "lot_sqft": 7200,
+        "label": "Residential corner lot"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-80.2717, 25.8620],
+          [-80.2713, 25.8620],
+          [-80.2713, 25.8623],
+          [-80.2717, 25.8623],
+          [-80.2717, 25.8620]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "corner_lot-developer",
+        "site_id": "corner_lot",
+        "domain": "developer",
+        "layer": "zoning",
+        "title": "R-1 zoning",
+        "visible_on": "tool",
+        "zoning": "R-1",
+        "by_right": "single_family",
+        "label": "R-1; gas station not by-right"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-80.2723, 25.8616],
+          [-80.2707, 25.8616],
+          [-80.2707, 25.8627],
+          [-80.2723, 25.8627],
+          [-80.2723, 25.8616]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "corner_lot-environmentalist",
+        "site_id": "corner_lot",
+        "domain": "environmentalist",
+        "layer": "flood_heat",
+        "title": "Flood context",
+        "visible_on": "tool",
+        "fema_zone": "X",
+        "heat_island": false,
+        "label": "Zone X; neighborhood canopy"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-80.2726, 25.8613],
+          [-80.2704, 25.8613],
+          [-80.2704, 25.8630],
+          [-80.2726, 25.8630],
+          [-80.2726, 25.8613]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "corner_lot-transportation",
+        "site_id": "corner_lot",
+        "domain": "transportation",
+        "layer": "traffic",
+        "title": "Intersection volume",
+        "visible_on": "tool",
+        "los": "B",
+        "bike_lane_candidate": false,
+        "label": "Neighborhood intersection"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-80.2715, 25.8621]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "corner_lot-economist",
+        "site_id": "corner_lot",
+        "domain": "economist",
+        "layer": "assessment",
+        "title": "Neighborhood values",
+        "visible_on": "brief",
+        "assessed_value": 285000,
+        "label": "Assessed $285k"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-80.2718, 25.86195],
+          [-80.2712, 25.86195],
+          [-80.2712, 25.86235],
+          [-80.2718, 25.86235],
+          [-80.2718, 25.86195]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "corner_lot-attorney",
+        "site_id": "corner_lot",
+        "domain": "attorney",
+        "layer": "process",
+        "title": "Rezoning required",
+        "visible_on": "brief",
+        "rezoning_required": true,
+        "design_review": true,
+        "label": "Rezoning inconsistent with comp plan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-80.2715, 25.8621]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "corner_lot-resident_advocate",
+        "site_id": "corner_lot",
+        "domain": "resident_advocate",
+        "layer": "census",
+        "title": "Residential neighborhood",
+        "visible_on": "tool",
+        "median_income": 46800,
+        "renter_pct": 34,
+        "label": "Stable residential block"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-80.2735, 25.8605],
+          [-80.2695, 25.8605],
+          [-80.2695, 25.8638],
+          [-80.2735, 25.8638],
+          [-80.2735, 25.8605]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "corner_lot-public_works",
+        "site_id": "corner_lot",
+        "domain": "public_works",
+        "layer": "utilities",
+        "title": "Neighborhood utilities",
+        "visible_on": "tool",
+        "sewer_capacity": "adequate",
+        "water_main": "adequate",
+        "label": "Residential service OK"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-80.2713, 25.8620]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "corner_lot-energy",
+        "site_id": "corner_lot",
+        "domain": "energy",
+        "layer": "grid",
+        "title": "Local feeder",
+        "visible_on": "tool",
+        "transformer_load_pct": 52,
+        "storm_resilience": "ok",
+        "label": "Residential feeder OK"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-80.2716, 25.86225]
+      }
+    }
+  ]
+}

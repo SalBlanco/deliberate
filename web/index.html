@@ -81,6 +81,14 @@
       gap: 1rem;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
     .logo {
       display: flex;
       align-items: center;
@@ -148,6 +156,7 @@
     .status-pill.online .status-dot { background: var(--support); box-shadow: 0 0 8px var(--support); }
     .status-pill.demo .status-dot { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
     .status-pill.offline .status-dot { background: var(--oppose); }
+    .status-pill.deploy .status-dot { background: var(--info); box-shadow: 0 0 8px var(--info); }
 
     /* Hero */
     .hero {
@@ -575,6 +584,132 @@
       opacity: 0.35;
     }
 
+    /* Site-context map */
+    .map-panel {
+      margin-bottom: 3rem;
+      grid-column: 1 / -1;
+    }
+
+    .session-wrap {
+      display: contents;
+    }
+
+    .map-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+
+    .map-site-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-right: auto;
+      min-width: 0;
+    }
+
+    .map-site-meta strong {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .map-legend-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-dim);
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.55rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s, background 0.15s, opacity 0.15s;
+      opacity: 0.45;
+    }
+
+    .map-legend-btn:hover:not(:disabled) {
+      border-color: var(--border-bright);
+      color: var(--text-muted);
+      opacity: 0.75;
+    }
+
+    .map-legend-btn.active {
+      opacity: 1;
+      color: var(--text);
+      border-color: var(--border-bright);
+      background: var(--gold-dim);
+    }
+
+    .map-legend-btn:disabled {
+      cursor: default;
+    }
+
+    .map-canvas-wrap {
+      position: relative;
+      height: min(420px, 55vh);
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 40%, rgba(201, 162, 39, 0.06), transparent),
+        linear-gradient(160deg, #0d1520 0%, #121820 50%, #0a1218 100%);
+    }
+
+    #map-canvas {
+      width: 100%;
+      height: 100%;
+    }
+
+    .map-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 1.5rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .map-fallback.visible {
+      display: flex;
+    }
+
+    .map-fallback svg {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      opacity: 0.9;
+    }
+
+    .map-fallback-note {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      max-width: 28rem;
+    }
+
+    .map-pin {
+      fill: var(--gold);
+      stroke: #0a0e14;
+      stroke-width: 1.5;
+    }
+
+    .map-layer-dot {
+      fill: currentColor;
+      opacity: 0.85;
+    }
+
     /* Verdict */
     .verdict-panel {
       margin-bottom: 3rem;
@@ -730,9 +865,15 @@
           <div class="logo-sub">AI City Hall</div>
         </div>
       </a>
-      <div id="api-status" class="status-pill offline">
-        <span class="status-dot"></span>
-        <span id="status-label">Checking API…</span>
+      <div class="header-actions">
+        <div id="deploy-status" class="status-pill deploy" hidden>
+          <span class="status-dot"></span>
+          <span id="deploy-label">Live from Git</span>
+        </div>
+        <div id="api-status" class="status-pill offline">
+          <span class="status-dot"></span>
+          <span id="status-label">Checking API…</span>
+        </div>
       </div>
     </div>
   </header>
@@ -768,10 +909,10 @@
           <button id="submit-btn" class="btn btn-primary" type="button" aria-live="polite">Deliberate</button>
         </div>
         <div class="sample-questions">
-          <button class="sample-btn" type="button" data-q="What should we build on this empty downtown parcel?">Downtown parcel</button>
-          <button class="sample-btn" type="button" data-q="Should we add protected bike lanes on Main Street?">Bike lanes</button>
-          <button class="sample-btn" type="button" data-q="Can we convert the old warehouse into affordable housing?">Affordable housing</button>
-          <button class="sample-btn" type="button" data-q="Is a new gas station appropriate for this residential corner lot?">Gas station</button>
+          <button class="sample-btn" type="button" data-site="downtown_parcel" data-q="What should we build on this empty downtown parcel?">Downtown parcel</button>
+          <button class="sample-btn" type="button" data-site="main_street" data-q="Should we add protected bike lanes on Main Street?">Bike lanes</button>
+          <button class="sample-btn" type="button" data-site="warehouse" data-q="Can we convert the old warehouse into affordable housing?">Affordable housing</button>
+          <button class="sample-btn" type="button" data-site="corner_lot" data-q="Is a new gas station appropriate for this residential corner lot?">Gas station</button>
         </div>
       </div>
     </section>
@@ -806,6 +947,26 @@
           </div>
         </div>
       </div>
+
+      <div class="panel map-panel" id="map-panel">
+        <div class="panel-header">
+          <span class="panel-title">Site Context</span>
+          <span id="map-mode-label" style="font-size:0.75rem;color:var(--text-dim)">Map</span>
+        </div>
+        <div class="map-toolbar">
+          <div class="map-site-meta" id="map-site-meta">Select a question to locate the site.</div>
+          <div class="map-legend" id="map-legend" role="group" aria-label="Map layers"></div>
+        </div>
+        <div class="map-canvas-wrap">
+          <div id="map-canvas" role="application" aria-label="Site context map"></div>
+          <div class="map-fallback" id="map-fallback" aria-hidden="true">
+            <svg id="map-fallback-svg" viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+            <p class="map-fallback-note" id="map-fallback-note">
+              Set <code>GOOGLE_MAPS_API_KEY</code> to render Google Maps. Demo layers still update below.
+            </p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="verdict-panel panel" id="verdict-panel">
@@ -832,9 +993,10 @@
 
   <footer>
     <p>
-      <a href="https://github.com" id="repo-link">Deliberate</a> — open-source AI city hall.
+      <a href="https://github.com/SalBlanco/deliberate" id="repo-link">Deliberate</a> — open-source AI city hall.
       Runs on any OpenAI-compatible model server.
     </p>
+    <p id="deploy-footer" style="margin-top:0.5rem;font-size:0.78rem;color:var(--text-dim)"></p>
   </footer>
 
   <script>
@@ -851,9 +1013,46 @@
 
     const PHASES = ["dispatch", "research", "deliberation", "verdict"];
     const API_BASE = resolveApiBase();
+    const DOMAIN_COLORS = {
+      site: "#c9a227",
+      developer: "#60a5fa",
+      transportation: "#f59e0b",
+      environmentalist: "#4ade80",
+      economist: "#a78bfa",
+      attorney: "#e8e4dc",
+      resident_advocate: "#f472b6",
+      public_works: "#22d3ee",
+      energy: "#fb923c",
+    };
+    const TOOL_DOMAIN = {
+      query_zoning: "developer",
+      query_parcels: "developer",
+      query_traffic_counts: "transportation",
+      query_flood_zone: "environmentalist",
+      query_elevation: "environmentalist",
+      query_budget: "economist",
+      query_census: "resident_advocate",
+      query_utilities: "public_works",
+      query_grid_capacity: "energy",
+    };
+    const SITE_HINTS = [
+      { site_id: "downtown_parcel", hints: ["downtown parcel", "empty downtown", "what should we build"] },
+      { site_id: "main_street", hints: ["bike lanes", "main street", "protected bike"] },
+      { site_id: "warehouse", hints: ["warehouse", "affordable housing", "convert the old"] },
+      { site_id: "corner_lot", hints: ["gas station", "corner lot", "residential corner"] },
+    ];
+
     let running = false;
     let eventCount = 0;
     let abortController = null;
+    let selectedSiteId = null;
+    let mapContext = null;
+    let mapSummary = null;
+    let gmap = null;
+    let gmapInfo = null;
+    let gmapReady = false;
+    let mapsScriptLoading = null;
+    const layerState = {}; // domain -> { visible, features, title, headline }
 
     function resolveApiBase() {
       const params = new URLSearchParams(window.location.search);
@@ -907,8 +1106,27 @@
       document.querySelectorAll(".sample-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           document.getElementById("question").value = btn.dataset.q;
+          selectedSiteId = btn.dataset.site || null;
         });
       });
+    }
+
+    function resolveSiteId(question) {
+      if (selectedSiteId) return selectedSiteId;
+      const q = (question || "").toLowerCase();
+      let best = null;
+      let bestScore = 0;
+      for (const site of SITE_HINTS) {
+        let score = 0;
+        for (const hint of site.hints) {
+          if (q.includes(hint)) score += hint.length;
+        }
+        if (score > bestScore) {
+          bestScore = score;
+          best = site.site_id;
+        }
+      }
+      return best || "downtown_parcel";
     }
 
     async function checkHealth() {
@@ -917,14 +1135,35 @@
       try {
         const res = await fetch(`${API_BASE}/api/health`, { signal: AbortSignal.timeout(3000) });
         if (res.ok) {
+          const data = await res.json();
           pill.className = "status-pill online";
           label.textContent = "API connected";
+          renderDeployInfo(data.deploy);
           return true;
         }
       } catch (_) { /* fall through */ }
       pill.className = "status-pill demo";
       label.textContent = "Demo mode (API offline)";
       return false;
+    }
+
+    function renderDeployInfo(deploy) {
+      if (!deploy) return;
+      const pill = document.getElementById("deploy-status");
+      const label = document.getElementById("deploy-label");
+      const footer = document.getElementById("deploy-footer");
+      const shortSha = deploy.commit_short || (deploy.commit_sha ? deploy.commit_sha.slice(0, 7) : null);
+      const branch = deploy.branch || "unknown";
+      const sourceLabel = deploy.source === "git" ? "Live from Git" : "Live from local upload";
+      if (shortSha) {
+        pill.hidden = false;
+        label.textContent = `${sourceLabel} · ${branch} · ${shortSha}`;
+        const repoLink = deploy.repo_url || "https://github.com/SalBlanco/deliberate";
+        const commitUrl = deploy.commit_sha ? `${repoLink}/commit/${deploy.commit_sha}` : repoLink;
+        footer.innerHTML = `${sourceLabel}: <a href="${commitUrl}">${shortSha}</a> on <strong>${branch}</strong>` +
+          (deploy.environment ? ` · ${deploy.environment}` : "") +
+          (deploy.sync_hint ? `<br><span>${deploy.sync_hint}</span>` : "");
+      }
     }
 
     async function startDeliberation() {
@@ -941,9 +1180,14 @@
       submitBtn.textContent = "Deliberating…";
       resetSession();
 
+      const siteId = resolveSiteId(question);
+      selectedSiteId = siteId;
+      await initSiteMap(question, siteId);
+
+      const location = mapContext?.site?.address || null;
       const apiUp = await checkHealth();
       if (apiUp) {
-        await runLive(question);
+        await runLive(question, location);
       } else {
         await runDemo(question);
       }
@@ -964,6 +1208,7 @@
       setPhase(null);
       setSeatState("mayor", "idle");
       COMMITTEE.forEach(m => setSeatState(m.domain, "idle"));
+      resetMapUi();
     }
 
     function setPhase(phase) {
@@ -1008,9 +1253,18 @@
       const body = document.getElementById("verdict-body");
       const conf = document.getElementById("verdict-confidence");
       conf.textContent = `Confidence: ${verdict.confidence || "medium"}`;
+      const siteLine = mapSummary?.one_liner
+        || (mapContext?.site
+          ? `${mapContext.site.address}${mapSummary?.zoning ? ` — zoning ${mapSummary.zoning}` : ""}`
+          : null);
       body.innerHTML = `
         <div class="verdict-headline">${verdict.recommendation}</div>
         <p style="color:var(--text-muted)">${verdict.rationale}</p>
+        ${siteLine ? `
+          <div class="verdict-section"><h4>Site Context</h4>
+            <p style="color:var(--text-muted);font-size:0.92rem">${siteLine}</p>
+          </div>
+        ` : ""}
         ${verdict.key_tradeoffs?.length ? `
           <div class="verdict-section"><h4>Key Trade-offs</h4><ul>${verdict.key_tradeoffs.map(t => `<li>${t}</li>`).join("")}</ul></div>
         ` : ""}
@@ -1025,13 +1279,13 @@
       panel.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    async function runLive(question) {
+    async function runLive(question, location) {
       abortController = new AbortController();
       try {
         const res = await fetch(`${API_BASE}/api/deliberate/stream`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ question }),
+          body: JSON.stringify({ question, location: location || undefined }),
           signal: abortController.signal,
         });
 
@@ -1082,10 +1336,12 @@
           break;
         case "tool_called":
           addEvent("tool_called", `<strong>${formatDomain(data.domain)}</strong> called <code>${data.tool}</code>`, "research");
+          revealDomainLayer(data.domain || TOOL_DOMAIN[data.tool], null, "tool");
           break;
         case "expert_brief_ready":
           setSeatState(data.domain, "ready");
           addEvent("expert_brief_ready", `<strong>${formatDomain(data.domain)}</strong>: ${data.headline || "Brief filed."}`, "research");
+          revealDomainLayer(data.domain, data.headline || "Brief filed.", "brief");
           break;
         case "round_start":
           setPhase("deliberation");
@@ -1152,6 +1408,7 @@
         const tools = demoTools(domain);
         for (const tool of tools) {
           addEvent("tool_called", `<strong>${formatDomain(domain)}</strong> → ${tool}`, "research");
+          revealDomainLayer(domain || TOOL_DOMAIN[tool], null, "tool");
           await wait(350);
         }
 
@@ -1160,6 +1417,7 @@
         addEvent("expert_brief_ready",
           `<strong>${formatDomain(domain)}</strong>: ${brief.headline} <span class="stance ${brief.stanceClass}">${brief.stance}</span>`,
           "research");
+        revealDomainLayer(domain, brief.headline, "brief");
         await wait(500);
       }
 
@@ -1282,6 +1540,327 @@
         ],
         confidence: "medium",
       };
+    }
+
+    /* ——— Site-context map ——— */
+
+    function resetMapUi() {
+      Object.keys(layerState).forEach(k => delete layerState[k]);
+      mapContext = null;
+      mapSummary = null;
+      gmapReady = false;
+      if (gmapInfo) gmapInfo.close();
+      document.getElementById("map-legend").innerHTML = "";
+      document.getElementById("map-site-meta").textContent = "Locating site…";
+      document.getElementById("map-mode-label").textContent = "Map";
+      const fallback = document.getElementById("map-fallback");
+      fallback.classList.remove("visible");
+      fallback.setAttribute("aria-hidden", "true");
+      if (gmap && gmap.data) {
+        gmap.data.forEach(f => gmap.data.remove(f));
+      }
+    }
+
+    async function initSiteMap(question, siteId) {
+      try {
+        const [configRes, ctxRes] = await Promise.all([
+          fetch(`${API_BASE}/api/map/config`, { signal: AbortSignal.timeout(4000) }),
+          fetch(
+            `${API_BASE}/api/map/context?${new URLSearchParams({
+              question,
+              site_id: siteId,
+            })}`,
+            { signal: AbortSignal.timeout(4000) },
+          ),
+        ]);
+
+        if (!ctxRes.ok) throw new Error(`map context ${ctxRes.status}`);
+        mapContext = await ctxRes.json();
+        mapSummary = mapContext.summary || null;
+        const config = configRes.ok ? await configRes.json() : { mapsApiKey: null };
+
+        hydrateLayerState(mapContext);
+        renderMapLegend();
+        updateMapSiteMeta();
+
+        if (config.mapsApiKey) {
+          document.getElementById("map-mode-label").textContent = "Google Maps";
+          await loadGoogleMaps(config.mapsApiKey);
+          renderGoogleMap(mapContext, config);
+        } else {
+          document.getElementById("map-mode-label").textContent = "Demo map";
+          showFallbackMap(mapContext);
+        }
+      } catch (err) {
+        document.getElementById("map-mode-label").textContent = "Offline map";
+        document.getElementById("map-site-meta").textContent =
+          `Could not load map context (${err.message}). Using local fallback.`;
+        mapContext = offlineMapContext(siteId);
+        mapSummary = mapContext.summary;
+        hydrateLayerState(mapContext);
+        renderMapLegend();
+        updateMapSiteMeta();
+        showFallbackMap(mapContext);
+      }
+
+      // Always show the subject site at start
+      revealDomainLayer("site", mapContext?.site?.label || "Subject site", "start");
+    }
+
+    function offlineMapContext(siteId) {
+      const sites = {
+        downtown_parcel: { site_id: "downtown_parcel", label: "Downtown vacant parcel", address: "401 E 1st Ave, Hialeah, FL 33010", lat: 25.8576, lng: -80.2782 },
+        main_street: { site_id: "main_street", label: "Palm Ave corridor", address: "Palm Ave & E 49th St, Hialeah, FL 33012", lat: 25.8742, lng: -80.2891 },
+        warehouse: { site_id: "warehouse", label: "Industrial warehouse site", address: "950 W 20th St, Hialeah, FL 33010", lat: 25.8489, lng: -80.2954 },
+        corner_lot: { site_id: "corner_lot", label: "Residential corner lot", address: "E 8th Ave & E 33rd St, Hialeah, FL 33013", lat: 25.8621, lng: -80.2715 },
+      };
+      const site = sites[siteId] || sites.downtown_parcel;
+      const layers = [
+        { id: `${site.site_id}-site`, domain: "site", title: "Subject site", visible_on: "start", geojson: { type: "FeatureCollection", features: [] } },
+        ...COMMITTEE.map(m => ({
+          id: `${site.site_id}-${m.domain}`,
+          domain: m.domain,
+          title: formatDomain(m.domain),
+          visible_on: "tool",
+          geojson: { type: "FeatureCollection", features: [] },
+        })),
+      ];
+      return {
+        site,
+        summary: { address: site.address, zoning: null, fema_zone: null, one_liner: site.address },
+        layers,
+        center: { lat: site.lat, lng: site.lng },
+        zoom: 16,
+      };
+    }
+
+    function hydrateLayerState(ctx) {
+      Object.keys(layerState).forEach(k => delete layerState[k]);
+      for (const layer of ctx.layers || []) {
+        layerState[layer.domain] = {
+          title: layer.title,
+          visible: false,
+          features: layer.geojson,
+          headline: null,
+          visible_on: layer.visible_on,
+        };
+      }
+    }
+
+    function updateMapSiteMeta() {
+      const site = mapContext?.site;
+      if (!site) return;
+      const zoning = mapSummary?.zoning;
+      const flood = mapSummary?.fema_zone;
+      document.getElementById("map-site-meta").innerHTML =
+        `<strong>${site.label}</strong> · ${site.address}` +
+        (zoning ? ` · Zoning ${zoning}` : "") +
+        (flood ? ` · FEMA ${flood}` : "");
+    }
+
+    function renderMapLegend() {
+      const legend = document.getElementById("map-legend");
+      const domains = Object.keys(layerState).filter(d => d !== "site");
+      legend.innerHTML = domains.map(domain => {
+        const st = layerState[domain];
+        const color = DOMAIN_COLORS[domain] || "#94a3b8";
+        return `<button type="button" class="map-legend-btn" data-domain="${domain}" disabled
+          style="--layer-color:${color}" title="${st.title}">${formatDomain(domain).split(" ")[0]}</button>`;
+      }).join("");
+      legend.querySelectorAll(".map-legend-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const domain = btn.dataset.domain;
+          const st = layerState[domain];
+          if (!st) return;
+          setLayerVisible(domain, !st.visible, true);
+        });
+      });
+    }
+
+    function revealDomainLayer(domain, headline, reason) {
+      if (!domain || !layerState[domain]) return;
+      if (headline) layerState[domain].headline = headline;
+      setLayerVisible(domain, true, reason === "brief");
+      if (headline && reason === "brief") {
+        showLayerInfo(domain, headline);
+      }
+    }
+
+    function setLayerVisible(domain, visible, showInfo) {
+      const st = layerState[domain];
+      if (!st) return;
+      st.visible = visible;
+      const btn = document.querySelector(`.map-legend-btn[data-domain="${domain}"]`);
+      if (btn) {
+        btn.disabled = false;
+        btn.classList.toggle("active", visible);
+        btn.style.color = visible ? (DOMAIN_COLORS[domain] || "var(--text)") : "";
+      }
+      syncGoogleDataLayer();
+      syncFallbackMap();
+      if (visible && showInfo && st.headline) showLayerInfo(domain, st.headline);
+    }
+
+    function showLayerInfo(domain, headline) {
+      const st = layerState[domain];
+      const title = st?.title || formatDomain(domain);
+      if (gmapReady && gmap && gmapInfo) {
+        const site = mapContext.site;
+        gmapInfo.setContent(
+          `<div style="max-width:220px;font-family:system-ui,sans-serif">` +
+          `<strong style="color:#0a0e14">${title}</strong>` +
+          `<p style="margin:0.35rem 0 0;color:#334;font-size:13px">${headline}</p></div>`
+        );
+        gmapInfo.setPosition({ lat: site.lat, lng: site.lng });
+        gmapInfo.open(gmap);
+      }
+    }
+
+    function loadGoogleMaps(apiKey) {
+      if (window.google?.maps) return Promise.resolve();
+      if (mapsScriptLoading) return mapsScriptLoading;
+      mapsScriptLoading = new Promise((resolve, reject) => {
+        const cb = "__deliberateMapsInit";
+        window[cb] = () => {
+          resolve();
+          delete window[cb];
+        };
+        const script = document.createElement("script");
+        script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}&callback=${cb}`;
+        script.async = true;
+        script.onerror = () => {
+          mapsScriptLoading = null;
+          reject(new Error("Failed to load Google Maps"));
+        };
+        document.head.appendChild(script);
+      });
+      return mapsScriptLoading;
+    }
+
+    function renderGoogleMap(ctx, config) {
+      const el = document.getElementById("map-canvas");
+      document.getElementById("map-fallback").classList.remove("visible");
+      document.getElementById("map-fallback").setAttribute("aria-hidden", "true");
+
+      const center = ctx.center || config.defaultCenter || { lat: 25.8576, lng: -80.2782 };
+      gmap = new google.maps.Map(el, {
+        center,
+        zoom: ctx.zoom || config.defaultZoom || 16,
+        mapTypeControl: false,
+        streetViewControl: false,
+        fullscreenControl: false,
+        styles: [
+          { elementType: "geometry", stylers: [{ color: "#1a2230" }] },
+          { elementType: "labels.text.stroke", stylers: [{ color: "#0a0e14" }] },
+          { elementType: "labels.text.fill", stylers: [{ color: "#8a919c" }] },
+          { featureType: "road", elementType: "geometry", stylers: [{ color: "#243044" }] },
+          { featureType: "water", elementType: "geometry", stylers: [{ color: "#0d1520" }] },
+          { featureType: "poi", stylers: [{ visibility: "off" }] },
+        ],
+      });
+      gmapInfo = new google.maps.InfoWindow();
+      new google.maps.Marker({
+        position: { lat: ctx.site.lat, lng: ctx.site.lng },
+        map: gmap,
+        title: ctx.site.label,
+        icon: {
+          path: google.maps.SymbolPath.CIRCLE,
+          scale: 8,
+          fillColor: "#c9a227",
+          fillOpacity: 1,
+          strokeColor: "#0a0e14",
+          strokeWeight: 2,
+        },
+      });
+
+      gmap.data.setStyle(feature => {
+        const domain = feature.getProperty("domain") || "site";
+        const color = DOMAIN_COLORS[domain] || "#94a3b8";
+        const geom = feature.getGeometry();
+        const type = geom ? geom.getType() : "";
+        return {
+          fillColor: color,
+          fillOpacity: type === "Polygon" || type === "MultiPolygon" ? 0.28 : 0,
+          strokeColor: color,
+          strokeWeight: type === "LineString" ? 4 : 2,
+          strokeOpacity: 0.9,
+          icon: {
+            path: google.maps.SymbolPath.CIRCLE,
+            scale: 6,
+            fillColor: color,
+            fillOpacity: 0.95,
+            strokeColor: "#0a0e14",
+            strokeWeight: 1,
+          },
+          visible: true,
+        };
+      });
+
+      gmap.data.addListener("click", event => {
+        const domain = event.feature.getProperty("domain");
+        const label = event.feature.getProperty("label") || layerState[domain]?.headline;
+        if (label) showLayerInfo(domain, label);
+      });
+
+      gmapReady = true;
+      syncGoogleDataLayer();
+    }
+
+    function syncGoogleDataLayer() {
+      if (!gmapReady || !gmap) return;
+      gmap.data.forEach(f => gmap.data.remove(f));
+      Object.entries(layerState).forEach(([domain, st]) => {
+        if (!st.visible || !st.features?.features?.length) return;
+        gmap.data.addGeoJson(st.features);
+      });
+    }
+
+    function showFallbackMap(ctx) {
+      const fallback = document.getElementById("map-fallback");
+      fallback.classList.add("visible");
+      fallback.setAttribute("aria-hidden", "false");
+      document.getElementById("map-fallback-note").innerHTML =
+        `Showing schematic site layers for <strong>${ctx.site.label}</strong>. ` +
+        `Set <code>GOOGLE_MAPS_API_KEY</code> for Google Maps tiles.`;
+      syncFallbackMap();
+    }
+
+    function syncFallbackMap() {
+      const svg = document.getElementById("map-fallback-svg");
+      if (!mapContext || !svg) return;
+      const site = mapContext.site;
+      const W = 360;
+      const H = 220;
+      const cx = W / 2;
+      const cy = H / 2;
+      const visible = Object.entries(layerState).filter(([, st]) => st.visible);
+      const rings = visible.map(([domain], i) => {
+        const color = DOMAIN_COLORS[domain] || "#94a3b8";
+        const r = 28 + i * 14;
+        return `<circle class="map-layer-dot" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="2" opacity="0.55"/>`;
+      }).join("");
+      const labels = visible.slice(0, 6).map(([domain, st], i) => {
+        const color = DOMAIN_COLORS[domain] || "#94a3b8";
+        const y = 28 + i * 18;
+        return `<text x="16" y="${y}" fill="${color}" font-size="11" font-family="DM Sans,sans-serif">${escapeXml(st.headline || st.title)}</text>`;
+      }).join("");
+      svg.innerHTML = `
+        <rect width="${W}" height="${H}" fill="#0d1520"/>
+        <path d="M20 180 Q90 140 180 160 T340 120" fill="none" stroke="rgba(201,162,39,0.2)" stroke-width="1.5"/>
+        <path d="M40 40 L40 200 M80 40 L80 200 M120 40 L120 200 M160 40 L160 200 M200 40 L200 200 M240 40 L240 200 M280 40 L280 200 M320 40 L320 200" stroke="rgba(138,145,156,0.08)" stroke-width="1"/>
+        ${rings}
+        <circle class="map-pin" cx="${cx}" cy="${cy}" r="7"/>
+        <text x="${cx}" y="${cy + 28}" text-anchor="middle" fill="#e8c547" font-size="12" font-family="Instrument Serif,serif">${escapeXml(site.label)}</text>
+        ${labels}
+      `;
+    }
+
+    function escapeXml(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     init();

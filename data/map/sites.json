@@ -1,0 +1,34 @@
+[
+  {
+    "site_id": "downtown_parcel",
+    "label": "Downtown vacant parcel",
+    "address": "401 E 1st Ave, Hialeah, FL 33010",
+    "lat": 25.8576,
+    "lng": -80.2782,
+    "question_hints": ["downtown parcel", "empty downtown", "what should we build"]
+  },
+  {
+    "site_id": "main_street",
+    "label": "Palm Ave corridor",
+    "address": "Palm Ave & E 49th St, Hialeah, FL 33012",
+    "lat": 25.8742,
+    "lng": -80.2891,
+    "question_hints": ["bike lanes", "main street", "protected bike"]
+  },
+  {
+    "site_id": "warehouse",
+    "label": "Industrial warehouse site",
+    "address": "950 W 20th St, Hialeah, FL 33010",
+    "lat": 25.8489,
+    "lng": -80.2954,
+    "question_hints": ["warehouse", "affordable housing", "convert the old"]
+  },
+  {
+    "site_id": "corner_lot",
+    "label": "Residential corner lot",
+    "address": "E 8th Ave & E 33rd St, Hialeah, FL 33013",
+    "lat": 25.8621,
+    "lng": -80.2715,
+    "question_hints": ["gas station", "corner lot", "residential corner"]
+  }
+]
