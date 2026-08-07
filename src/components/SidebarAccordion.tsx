@@ -39,7 +39,7 @@ export function SidebarAccordion({
   return (
     <aside className="flex h-full w-[280px] shrink-0 flex-col border-r border-border bg-bg-panel">
       <div className="border-b border-border px-4 py-5">
-        <p className="font-serif text-xs uppercase tracking-[0.2em] text-gold-dim">
+        <p className="text-xs tracking-[0.2em] text-gold-dim">
           Navigation
         </p>
       </div>

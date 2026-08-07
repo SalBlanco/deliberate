@@ -81,7 +81,7 @@ export function AgentDrawer({ agentId, onClose, citations }: AgentDrawerProps) {
                   <Icon className="h-5 w-5 text-gold" />
                 </div>
                 <div>
-                  <h3 className="font-serif text-lg text-text-primary">
+                  <h3 className="text-lg text-text-primary">
                     {agent.role}
                   </h3>
                   <p className="text-xs text-text-muted">{agent.domain}</p>

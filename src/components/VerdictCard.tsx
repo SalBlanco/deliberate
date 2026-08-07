@@ -37,13 +37,13 @@ export function VerdictCard({
           transition={{ duration: 0.45, ease: "easeOut" }}
           className="absolute left-1/2 top-1/2 z-20 max-h-[85vh] w-full max-w-lg -translate-x-1/2 -translate-y-[45%] overflow-y-auto px-4"
         >
-          <div className="rounded-2xl border border-gold/25 bg-bg-panel/98 shadow-2xl shadow-black/50 backdrop-blur-md">
-            <div className="flex items-start justify-between border-b border-border p-5">
+          <div className="rounded-2xl border border-gold/40 bg-bg-panel/98 shadow-2xl shadow-black/50 backdrop-blur-md">
+            <div className="flex items-start justify-between border-b border-gold/20 p-5">
               <div>
-                <p className="text-[10px] uppercase tracking-[0.15em] text-gold-dim">
+                <p className="text-[10px] tracking-[0.15em] text-gold-dim">
                   Committee Verdict
                 </p>
-                <h2 className="mt-1 font-serif text-base leading-snug text-text-primary">
+                <h2 className="mt-1 text-base leading-snug text-text-primary">
                   {verdict.question}
                 </h2>
               </div>

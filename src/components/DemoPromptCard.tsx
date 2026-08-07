@@ -16,14 +16,14 @@ export function DemoPromptCard({ onTryDemo }: DemoPromptCardProps) {
       transition={{ duration: 0.5, ease: "easeOut" }}
       className="absolute left-1/2 top-1/2 z-10 w-full max-w-md -translate-x-1/2 -translate-y-1/2 px-4"
     >
-      <div className="rounded-2xl border border-gold/30 bg-bg-panel/95 p-6 shadow-2xl shadow-black/40 backdrop-blur-md">
+      <div className="rounded-2xl border border-gold/40 bg-bg-panel/95 p-6 shadow-2xl shadow-black/40 backdrop-blur-md">
         <div className="mb-4 flex items-center gap-2">
           <Sparkles className="h-4 w-4 text-gold" />
-          <span className="text-xs uppercase tracking-[0.15em] text-gold-dim">
+          <span className="text-xs tracking-[0.15em] text-gold-dim">
             Demo question
           </span>
         </div>
-        <h2 className="font-serif text-xl leading-snug text-text-primary">
+        <h2 className="text-xl leading-snug text-text-primary">
           {DEMO_QUESTION}
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-text-muted">

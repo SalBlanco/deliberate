@@ -192,9 +192,11 @@ export function CommitteeGraph({
                 textAnchor="middle"
                 fill="var(--color-text-muted)"
                 fontSize="1.8"
-                className="select-none font-sans"
+                fontFamily="Calibri, Segoe UI, Candara, sans-serif"
+                className="select-none"
+                style={{ textTransform: "uppercase" }}
               >
-                {agent.role.split(" ")[0]}
+                {agent.role.split(" ")[0].toUpperCase()}
               </text>
             </g>
           );
@@ -237,9 +239,10 @@ export function CommitteeGraph({
             fill="var(--color-gold)"
             fontSize="2"
             fontWeight="600"
-            className="select-none font-serif"
+            fontFamily="Calibri, Segoe UI, Candara, sans-serif"
+            className="select-none"
           >
-            Mayor
+            MAYOR
           </text>
         </g>
       </svg>

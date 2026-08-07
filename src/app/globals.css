@@ -1,17 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --bg-deep: #0b1220;
-  --bg-panel: #111827;
-  --bg-elevated: #1a2332;
-  --border: #2a3548;
-  --text-primary: #e8edf4;
-  --text-muted: #8b9bb4;
-  --gold: #c9a227;
-  --gold-dim: #8a7020;
+  --bg-deep: #06101f;
+  --bg-panel: #0a1628;
+  --bg-elevated: #122038;
+  --border: #1e3a5f;
+  --text-primary: #f0e6c8;
+  --text-muted: #a89b6e;
+  --gold: #d4af37;
+  --gold-dim: #a88b2a;
   --for: #2d6a4f;
   --against: #9b2335;
-  --neutral: #4a5568;
+  --neutral: #3d4f6a;
+  --font-calibri: Calibri, "Segoe UI", Candara, "Gill Sans", sans-serif;
 }
 
 @theme inline {
@@ -26,14 +27,25 @@
   --color-for: var(--for);
   --color-against: var(--against);
   --color-neutral: var(--neutral);
-  --font-sans: var(--font-dm-sans);
-  --font-serif: var(--font-libre-baskerville);
+  --font-sans: var(--font-calibri);
+  --font-serif: var(--font-calibri);
 }
 
 body {
   background: var(--bg-deep);
   color: var(--text-primary);
-  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  font-family: var(--font-calibri);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Keep user-typed text in inputs/textareas normal case + Calibri */
+input,
+textarea,
+[contenteditable="true"] {
+  text-transform: none;
+  letter-spacing: normal;
+  font-family: var(--font-calibri);
 }
 
 * {
@@ -47,11 +59,11 @@ body {
   background-image:
     radial-gradient(
       ellipse 80% 70% at 50% 45%,
-      rgba(201, 162, 39, 0.04) 0%,
+      rgba(212, 175, 55, 0.06) 0%,
       transparent 55%
     ),
     radial-gradient(
-      rgba(139, 155, 180, 0.22) 0.75px,
+      rgba(212, 175, 55, 0.18) 0.75px,
       transparent 0.75px
     );
   background-size: 100% 100%, 22px 22px;
@@ -66,6 +78,15 @@ body {
   background: radial-gradient(
     ellipse at center,
     transparent 35%,
-    rgba(11, 18, 32, 0.55) 100%
+    rgba(6, 16, 31, 0.65) 100%
   );
+}
+
+/* Chatbox: ~60 characters wide per line */
+.chatbox-60ch {
+  width: 100%;
+  max-width: 60ch;
+  font-family: var(--font-calibri);
+  text-transform: none;
+  letter-spacing: normal;
 }
