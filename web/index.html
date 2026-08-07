@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Deliberate — an AI city hall where domain experts research, debate, and recommend on civic questions." />
+  <title>Deliberate — AI City Hall</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #0a0e14;
+      --bg-panel: #121820;
+      --bg-elevated: #1a2230;
+      --border: rgba(201, 162, 39, 0.18);
+      --border-bright: rgba(201, 162, 39, 0.45);
+      --gold: #c9a227;
+      --gold-light: #e8c547;
+      --gold-dim: rgba(201, 162, 39, 0.12);
+      --text: #e8e4dc;
+      --text-muted: #8a919c;
+      --text-dim: #5c6370;
+      --support: #4ade80;
+      --oppose: #f87171;
+      --neutral: #94a3b8;
+      --info: #60a5fa;
+      --mayor: #a78bfa;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+      --font-serif: "Instrument Serif", Georgia, serif;
+      --font-sans: "DM Sans", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-deep);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(201, 162, 39, 0.08), transparent),
+        radial-gradient(ellipse 60% 40% at 100% 100%, rgba(96, 165, 250, 0.04), transparent);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      background: rgba(10, 14, 20, 0.85);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+      transition: opacity 0.2s;
+    }
+
+    .logo:hover { opacity: 0.92; }
+
+    .logo:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 4px;
+    }
+
+    .logo-mark {
+      width: 40px;
+      height: 40px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--gold);
+      background: var(--gold-dim);
+    }
+
+    .logo-text {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    .logo-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-family: var(--font-sans);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-dim);
+    }
+
+    .status-pill.online .status-dot { background: var(--support); box-shadow: 0 0 8px var(--support); }
+    .status-pill.demo .status-dot { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+    .status-pill.offline .status-dot { background: var(--oppose); }
+
+    /* Hero */
+    .hero {
+      padding: 3.5rem 0 2.5rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.25rem, 5vw, 3.5rem);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 620px;
+      margin: 0 auto 2rem;
+    }
+
+    .flow-diagram {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 2.5rem;
+      font-size: 0.8rem;
+    }
+
+    .flow-step {
+      padding: 0.4rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text-muted);
+      background: var(--bg-panel);
+    }
+
+    .flow-arrow { color: var(--text-dim); align-self: center; }
+
+    /* Question form */
+    .question-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      max-width: 720px;
+      margin: 0 auto 3rem;
+    }
+
+    .question-panel label {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .question-row {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .question-row input {
+      flex: 1;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .question-row input:focus {
+      border-color: var(--border-bright);
+    }
+
+    .question-row input::placeholder { color: var(--text-dim); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      padding: 0.85rem 1.5rem;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.15s, background 0.15s, box-shadow 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 2px;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), #a8861f);
+      color: var(--bg-deep);
+    }
+
+    .btn-primary:not(:disabled):hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    .sample-questions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .question-row input:focus-visible {
+      border-color: var(--border-bright);
+      box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.15);
+    }
+
+    .sample-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      min-height: 44px;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+
+    .sample-btn:hover {
+      border-color: var(--border-bright);
+      color: var(--text);
+      background: var(--gold-dim);
+    }
+
+    .sample-btn:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 2px;
+    }
+
+    /* Main layout */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    @media (max-width: 900px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .panel-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .panel-body { padding: 1.25rem; }
+
+    /* Phase timeline */
+    .phases {
+      display: flex;
+      gap: 0.25rem;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .phase {
+      flex: 1;
+      min-width: 80px;
+      text-align: center;
+      padding: 0.5rem 0.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      transition: all 0.3s;
+    }
+
+    .phase.active {
+      background: var(--gold-dim);
+      color: var(--gold-light);
+      border: 1px solid var(--border);
+    }
+
+    .phase.done {
+      color: var(--support);
+    }
+
+    .phase-label { display: block; font-weight: 600; margin-bottom: 0.15rem; }
+
+    /* Council chamber */
+    .chamber {
+      position: relative;
+      padding: 1.5rem 1rem 2rem;
+      min-height: 420px;
+    }
+
+    .mayor-seat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .seat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0.75rem 0.5rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      transition: all 0.35s;
+      cursor: default;
+    }
+
+    .seat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      border: 2px solid var(--border);
+      background: var(--bg-elevated);
+      transition: all 0.35s;
+    }
+
+    .seat-name {
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--text-muted);
+    }
+
+    .seat-domain {
+      font-size: 0.65rem;
+      color: var(--text-dim);
+      margin-top: 0.15rem;
+    }
+
+    .seat.idle .seat-icon { opacity: 0.5; }
+
+    .seat.convened .seat-icon {
+      border-color: var(--border-bright);
+      opacity: 1;
+    }
+
+    .seat.working .seat-icon {
+      border-color: var(--info);
+      background: rgba(96, 165, 250, 0.12);
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    .seat.ready .seat-icon {
+      border-color: var(--support);
+      background: rgba(74, 222, 128, 0.1);
+    }
+
+    .seat.debating .seat-icon {
+      border-color: var(--gold);
+      background: var(--gold-dim);
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+
+    .seat.failed .seat-icon {
+      border-color: var(--oppose);
+      background: rgba(248, 113, 113, 0.1);
+    }
+
+    .mayor-seat .seat-icon {
+      width: 56px;
+      height: 56px;
+      border-color: var(--mayor);
+      background: rgba(167, 139, 250, 0.1);
+    }
+
+    .mayor-seat.working .seat-icon { animation: pulse 1.5s ease-in-out infinite; }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(201, 162, 39, 0.3); }
+      50% { box-shadow: 0 0 0 8px rgba(201, 162, 39, 0); }
+    }
+
+    .experts-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 600px) {
+      .experts-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Transcript */
+    .transcript {
+      max-height: 520px;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+    }
+
+    .transcript::-webkit-scrollbar { width: 6px; }
+    .transcript::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 3px;
+    }
+
+    .event {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      animation: fadeIn 0.4s ease;
+    }
+
+    .event:last-child { border-bottom: none; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .event-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .event-type {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+    }
+
+    .event-type.dispatch { color: var(--mayor); }
+    .event-type.research { color: var(--info); }
+    .event-type.debate { color: var(--gold-light); }
+    .event-type.verdict { color: var(--support); }
+    .event-type.error { color: var(--oppose); }
+
+    .event-time {
+      font-size: 0.65rem;
+      color: var(--text-dim);
+    }
+
+    .event-body {
+      font-size: 0.88rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .event-body strong { color: var(--gold-light); font-weight: 600; }
+
+    .event-body .stance {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 0.1rem 0.45rem;
+      border-radius: 4px;
+      margin-left: 0.35rem;
+      font-weight: 600;
+    }
+
+    .stance.support { background: rgba(74, 222, 128, 0.15); color: var(--support); }
+    .stance.oppose { background: rgba(248, 113, 113, 0.15); color: var(--oppose); }
+    .stance.neutral { background: rgba(148, 163, 184, 0.15); color: var(--neutral); }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-dim);
+      font-size: 0.9rem;
+    }
+
+    .empty-state svg {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 1rem;
+      opacity: 0.35;
+    }
+
+    /* Verdict */
+    .verdict-panel {
+      margin-bottom: 3rem;
+      display: none;
+    }
+
+    .verdict-panel.visible {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .verdict-panel .panel-body {
+      border-left: 3px solid var(--gold);
+    }
+
+    .verdict-headline {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      line-height: 1.35;
+    }
+
+    .verdict-section {
+      margin-top: 1.25rem;
+    }
+
+    .verdict-section h4 {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .verdict-section ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .verdict-section li {
+      padding: 0.35rem 0;
+      padding-left: 1rem;
+      position: relative;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .verdict-section li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+    }
+
+    .confidence-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      margin-top: 0.5rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+
+    .committee-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .committee-table th,
+    .committee-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .committee-table th {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .committee-table td:first-child {
+      color: var(--gold-light);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .about-section {
+      margin-bottom: 3rem;
+    }
+
+    .about-section h2 {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      margin-bottom: 1rem;
+      font-weight: 400;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 200;
+      padding: 0.75rem 1rem;
+      background: var(--gold);
+      color: var(--bg-deep);
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+    }
+
+    .skip-link:focus {
+      left: 1rem;
+      top: 1rem;
+    }
+
+    .about-section p {
+      color: var(--text-muted);
+      max-width: 720px;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#question">Skip to question</a>
+  <header>
+    <div class="container header-inner">
+      <a class="logo" href="#">
+        <div class="logo-mark">D</div>
+        <div>
+          <div class="logo-text">Deliberate</div>
+          <div class="logo-sub">AI City Hall</div>
+        </div>
+      </a>
+      <div id="api-status" class="status-pill offline">
+        <span class="status-dot"></span>
+        <span id="status-label">Checking API…</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Civic questions deserve <em>deliberation</em>, not a single answer.</h1>
+      <p>
+        Ask your city a question. A Mayor orchestrates eight domain experts who research
+        real data, debate trade-offs, and deliver a balanced recommendation.
+      </p>
+      <div class="flow-diagram" aria-hidden="true">
+        <span class="flow-step">Citizen Request</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step">Mayor's Dispatch</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step">Expert Research</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step">Council Debate</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step">Final Verdict</span>
+      </div>
+
+      <div class="question-panel">
+        <label for="question">Your question for city hall</label>
+        <div class="question-row">
+          <input
+            id="question"
+            type="text"
+            placeholder="What should we build on this empty downtown parcel?"
+            autocomplete="off"
+          />
+          <button id="submit-btn" class="btn btn-primary" type="button" aria-live="polite">Deliberate</button>
+        </div>
+        <div class="sample-questions">
+          <button class="sample-btn" type="button" data-q="What should we build on this empty downtown parcel?">Downtown parcel</button>
+          <button class="sample-btn" type="button" data-q="Should we add protected bike lanes on Main Street?">Bike lanes</button>
+          <button class="sample-btn" type="button" data-q="Can we convert the old warehouse into affordable housing?">Affordable housing</button>
+          <button class="sample-btn" type="button" data-q="Is a new gas station appropriate for this residential corner lot?">Gas station</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="main-grid" id="session-area" hidden>
+      <div class="panel">
+        <div class="phases" id="phases">
+          <div class="phase" data-phase="dispatch"><span class="phase-label">Dispatch</span>Mayor</div>
+          <div class="phase" data-phase="research"><span class="phase-label">Research</span>Experts</div>
+          <div class="phase" data-phase="deliberation"><span class="phase-label">Debate</span>Council</div>
+          <div class="phase" data-phase="verdict"><span class="phase-label">Verdict</span>Mayor</div>
+        </div>
+        <div class="chamber" id="chamber">
+          <div class="mayor-seat idle" id="mayor-seat" data-domain="mayor">
+            <div class="seat-icon" aria-hidden="true">⚖</div>
+            <div class="seat-name">The Mayor</div>
+            <div class="seat-domain">Orchestrator</div>
+          </div>
+          <div class="experts-grid" id="experts-grid"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Live Transcript</span>
+          <span id="event-count" style="font-size:0.75rem;color:var(--text-dim)">0 events</span>
+        </div>
+        <div class="panel-body transcript" id="transcript">
+          <div class="empty-state" id="transcript-empty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 10h8M8 14h5M6 4h12a2 2 0 012 2v12l-4-2-4 2-4-2-4 2V6a2 2 0 012-2z"/></svg>
+            <p>Events will appear here as the council deliberates.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="verdict-panel panel" id="verdict-panel">
+      <div class="panel-header">
+        <span class="panel-title">Final Verdict</span>
+        <span id="verdict-confidence" class="confidence-badge"></span>
+      </div>
+      <div class="panel-body" id="verdict-body"></div>
+    </section>
+
+    <section class="about-section panel">
+      <div class="panel-body">
+        <h2>The Committee</h2>
+        <p>Eight domain experts, each with their own data sources and mandate, convened by the Mayor.</p>
+        <table class="committee-table">
+          <thead>
+            <tr><th>Domain</th><th>Role</th><th>Mandate</th></tr>
+          </thead>
+          <tbody id="committee-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      <a href="https://github.com" id="repo-link">Deliberate</a> — open-source AI city hall.
+      Runs on any OpenAI-compatible model server.
+    </p>
+  </footer>
+
+  <script>
+    const COMMITTEE = [
+      { domain: "developer", icon: "🏗", title: "Director of Development Services", mandate: "Can this be built here, under what entitlements, at what scale?" },
+      { domain: "transportation", icon: "🚌", title: "Transportation Planning Manager", mandate: "How do people get to and through here, and what breaks if volume changes?" },
+      { domain: "environmentalist", icon: "🌿", title: "Environmental Resilience Officer", mandate: "What does the land and the climate do to this, over 30 years?" },
+      { domain: "economist", icon: "📊", title: "Chief Financial Analyst", mandate: "What does this cost, what does it return, and who pays?" },
+      { domain: "attorney", icon: "⚖", title: "City Attorney", mandate: "Is this legal, what process does it require, and what gets us sued?" },
+      { domain: "resident_advocate", icon: "🏘", title: "Neighborhood Services Advocate", mandate: "Who lives here now, what happens to them, and who was never asked?" },
+      { domain: "public_works", icon: "🚰", title: "Public Works Director", mandate: "Can the pipes, plants, and trucks absorb this? What breaks first?" },
+      { domain: "energy", icon: "⚡", title: "Energy and Utilities Coordinator", mandate: "Can the grid serve this, at what upgrade cost, and does it stay up in a storm?" },
+    ];
+
+    const PHASES = ["dispatch", "research", "deliberation", "verdict"];
+    const API_BASE = resolveApiBase();
+    let running = false;
+    let eventCount = 0;
+    let abortController = null;
+
+    function resolveApiBase() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("api")) return params.get("api").replace(/\/$/, "");
+      if (
+        window.location.hostname !== "localhost" &&
+        window.location.hostname !== "127.0.0.1"
+      ) {
+        return window.location.origin;
+      }
+      if (window.location.port === "8080") return window.location.origin;
+      return "http://localhost:8080";
+    }
+
+    function init() {
+      renderCommittee();
+      renderExpertSeats();
+      checkHealth();
+      bindEvents();
+    }
+
+    function renderCommittee() {
+      document.getElementById("committee-body").innerHTML = COMMITTEE.map(m => `
+        <tr>
+          <td>${formatDomain(m.domain)}</td>
+          <td>${m.title}</td>
+          <td>${m.mandate}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderExpertSeats() {
+      document.getElementById("experts-grid").innerHTML = COMMITTEE.map(m => `
+        <div class="seat idle" id="seat-${m.domain}" data-domain="${m.domain}">
+          <div class="seat-icon" aria-hidden="true">${m.icon}</div>
+          <div class="seat-name">${m.title.split(" ").slice(-2).join(" ")}</div>
+          <div class="seat-domain">${formatDomain(m.domain)}</div>
+        </div>
+      `).join("");
+    }
+
+    function formatDomain(d) {
+      return d.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+    }
+
+    function bindEvents() {
+      document.getElementById("submit-btn").addEventListener("click", startDeliberation);
+      document.getElementById("question").addEventListener("keydown", e => {
+        if (e.key === "Enter") startDeliberation();
+      });
+      document.querySelectorAll(".sample-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.getElementById("question").value = btn.dataset.q;
+        });
+      });
+    }
+
+    async function checkHealth() {
+      const pill = document.getElementById("api-status");
+      const label = document.getElementById("status-label");
+      try {
+        const res = await fetch(`${API_BASE}/api/health`, { signal: AbortSignal.timeout(3000) });
+        if (res.ok) {
+          pill.className = "status-pill online";
+          label.textContent = "API connected";
+          return true;
+        }
+      } catch (_) { /* fall through */ }
+      pill.className = "status-pill demo";
+      label.textContent = "Demo mode (API offline)";
+      return false;
+    }
+
+    async function startDeliberation() {
+      if (running) return;
+      const question = document.getElementById("question").value.trim();
+      if (!question) {
+        document.getElementById("question").focus();
+        return;
+      }
+
+      running = true;
+      const submitBtn = document.getElementById("submit-btn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Deliberating…";
+      resetSession();
+
+      const apiUp = await checkHealth();
+      if (apiUp) {
+        await runLive(question);
+      } else {
+        await runDemo(question);
+      }
+
+      running = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Deliberate";
+    }
+
+    function resetSession() {
+      eventCount = 0;
+      document.getElementById("event-count").textContent = "0 events";
+      document.getElementById("transcript").innerHTML = "";
+      document.getElementById("verdict-panel").classList.remove("visible");
+      document.getElementById("session-area").hidden = false;
+      document.getElementById("session-area").scrollIntoView({ behavior: "smooth", block: "start" });
+
+      setPhase(null);
+      setSeatState("mayor", "idle");
+      COMMITTEE.forEach(m => setSeatState(m.domain, "idle"));
+    }
+
+    function setPhase(phase) {
+      document.querySelectorAll(".phase").forEach(el => {
+        const p = el.dataset.phase;
+        el.classList.remove("active", "done");
+        if (!phase) return;
+        const idx = PHASES.indexOf(p);
+        const cur = PHASES.indexOf(phase);
+        if (idx < cur) el.classList.add("done");
+        else if (idx === cur) el.classList.add("active");
+      });
+    }
+
+    function setSeatState(domain, state) {
+      const el = domain === "mayor"
+        ? document.getElementById("mayor-seat")
+        : document.getElementById(`seat-${domain}`);
+      if (!el) return;
+      el.className = domain === "mayor" ? `mayor-seat ${state}` : `seat ${state}`;
+    }
+
+    function addEvent(type, body, category = "") {
+      eventCount++;
+      document.getElementById("event-count").textContent = `${eventCount} events`;
+      const div = document.createElement("div");
+      div.className = "event";
+      const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      div.innerHTML = `
+        <div class="event-meta">
+          <span class="event-type ${category}">${type.replace(/_/g, " ")}</span>
+          <span class="event-time">${now}</span>
+        </div>
+        <div class="event-body">${body}</div>
+      `;
+      document.getElementById("transcript").appendChild(div);
+      div.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function showVerdict(verdict) {
+      const panel = document.getElementById("verdict-panel");
+      const body = document.getElementById("verdict-body");
+      const conf = document.getElementById("verdict-confidence");
+      conf.textContent = `Confidence: ${verdict.confidence || "medium"}`;
+      body.innerHTML = `
+        <div class="verdict-headline">${verdict.recommendation}</div>
+        <p style="color:var(--text-muted)">${verdict.rationale}</p>
+        ${verdict.key_tradeoffs?.length ? `
+          <div class="verdict-section"><h4>Key Trade-offs</h4><ul>${verdict.key_tradeoffs.map(t => `<li>${t}</li>`).join("")}</ul></div>
+        ` : ""}
+        ${verdict.conditions?.length ? `
+          <div class="verdict-section"><h4>Conditions</h4><ul>${verdict.conditions.map(c => `<li>${c}</li>`).join("")}</ul></div>
+        ` : ""}
+        ${verdict.next_steps?.length ? `
+          <div class="verdict-section"><h4>Next Steps</h4><ul>${verdict.next_steps.map(s => `<li>${s}</li>`).join("")}</ul></div>
+        ` : ""}
+      `;
+      panel.classList.add("visible");
+      panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    async function runLive(question) {
+      abortController = new AbortController();
+      try {
+        const res = await fetch(`${API_BASE}/api/deliberate/stream`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question }),
+          signal: abortController.signal,
+        });
+
+        if (!res.ok) throw new Error(`API returned ${res.status}`);
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const parts = buffer.split("\n\n");
+          buffer = parts.pop();
+          for (const part of parts) {
+            if (!part.trim()) continue;
+            const lines = part.split("\n");
+            let eventType = "message";
+            let data = "";
+            for (const line of lines) {
+              if (line.startsWith("event:")) eventType = line.slice(6).trim();
+              else if (line.startsWith("data:")) data += line.slice(5).trim();
+            }
+            if (data) handleServerEvent(eventType, JSON.parse(data));
+          }
+        }
+      } catch (err) {
+        addEvent("error", `Connection failed: ${err.message}. Falling back to demo.`, "error");
+        await runDemo(question);
+      }
+    }
+
+    function handleServerEvent(type, data) {
+      switch (type) {
+        case "phase_start":
+          setPhase(data.phase);
+          if (data.phase === "dispatch") setSeatState("mayor", "working");
+          break;
+        case "dispatch_ready":
+          setSeatState("mayor", "ready");
+          addEvent("dispatch_ready", `<strong>Mayor</strong> convened ${data.tasks?.length || "several"} expert tasks: ${data.interpretation || ""}`, "dispatch");
+          (data.tasks || []).forEach(t => setSeatState(t.domain, "convened"));
+          break;
+        case "expert_started":
+          setSeatState(data.domain, "working");
+          addEvent("expert_started", `<strong>${formatDomain(data.domain)}</strong> is researching…`, "research");
+          break;
+        case "tool_called":
+          addEvent("tool_called", `<strong>${formatDomain(data.domain)}</strong> called <code>${data.tool}</code>`, "research");
+          break;
+        case "expert_brief_ready":
+          setSeatState(data.domain, "ready");
+          addEvent("expert_brief_ready", `<strong>${formatDomain(data.domain)}</strong>: ${data.headline || "Brief filed."}`, "research");
+          break;
+        case "round_start":
+          setPhase("deliberation");
+          COMMITTEE.forEach(m => {
+            const seat = document.getElementById(`seat-${m.domain}`);
+            if (seat && !seat.classList.contains("idle")) setSeatState(m.domain, "debating");
+          });
+          addEvent("round_start", `Debate round ${(data.index ?? 0) + 1} begins.`, "debate");
+          break;
+        case "debate_turn":
+          addEvent("debate_turn", `<strong>${formatDomain(data.domain)}</strong>: ${summarizeTurn(data)}`, "debate");
+          break;
+        case "verdict_ready":
+          setPhase("verdict");
+          setSeatState("mayor", "ready");
+          showVerdict(data);
+          addEvent("verdict_ready", `<strong>Verdict issued.</strong>`, "verdict");
+          break;
+        case "expert_failed":
+          setSeatState(data.domain, "failed");
+          addEvent("expert_failed", `<strong>${formatDomain(data.domain)}</strong> failed: ${data.error}`, "error");
+          break;
+        case "done":
+          addEvent("done", `Session complete. ID: <code>${data.session_id}</code>`, "verdict");
+          break;
+        case "error":
+          addEvent("error", data.message, "error");
+          break;
+        default:
+          addEvent(type, JSON.stringify(data));
+      }
+    }
+
+    function summarizeTurn(turn) {
+      const parts = [];
+      if (turn.agreements?.length) parts.push(`Agrees on ${turn.agreements.length} point(s).`);
+      if (turn.objections?.length) parts.push(`${turn.objections.length} objection(s) raised.`);
+      if (turn.tradeoffs?.length) parts.push(`Trade-off: ${turn.tradeoffs[0]}`);
+      return parts.join(" ") || "Contributed to the debate.";
+    }
+
+    async function runDemo(question) {
+      const wait = ms => new Promise(r => setTimeout(r, ms));
+
+      addEvent("phase_start", `Processing: "${question}"`, "dispatch");
+      setPhase("dispatch");
+      setSeatState("mayor", "working");
+      await wait(1200);
+
+      const tasks = pickExperts(question, 5);
+      setSeatState("mayor", "ready");
+      addEvent("dispatch_ready",
+        `<strong>Mayor</strong> interprets this as a <em>land-use feasibility</em> question and convenes ${tasks.length} experts.`,
+        "dispatch");
+      tasks.forEach(d => setSeatState(d, "convened"));
+      await wait(800);
+
+      setPhase("research");
+      for (const domain of tasks) {
+        setSeatState(domain, "working");
+        addEvent("expert_started", `<strong>${formatDomain(domain)}</strong> is querying data sources…`, "research");
+        await wait(600 + Math.random() * 400);
+
+        const tools = demoTools(domain);
+        for (const tool of tools) {
+          addEvent("tool_called", `<strong>${formatDomain(domain)}</strong> → ${tool}`, "research");
+          await wait(350);
+        }
+
+        const brief = demoBrief(domain, question);
+        setSeatState(domain, "ready");
+        addEvent("expert_brief_ready",
+          `<strong>${formatDomain(domain)}</strong>: ${brief.headline} <span class="stance ${brief.stanceClass}">${brief.stance}</span>`,
+          "research");
+        await wait(500);
+      }
+
+      setPhase("deliberation");
+      tasks.forEach(d => setSeatState(d, "debating"));
+      addEvent("round_start", "Debate round 1 — experts respond to each other's briefs.", "debate");
+      await wait(700);
+
+      const debateLines = demoDebate(tasks, question);
+      for (const line of debateLines) {
+        addEvent("debate_turn", line, "debate");
+        await wait(900);
+      }
+
+      addEvent("round_start", "Debate round 2 — revised positions and unresolved trade-offs.", "debate");
+      await wait(700);
+      addEvent("debate_turn",
+        `<strong>Economist</strong> concedes fiscal upside but insists on impact-fee modeling before approval. <strong>Resident Advocate</strong> demands a displacement study.`,
+        "debate");
+      await wait(900);
+
+      setPhase("verdict");
+      setSeatState("mayor", "working");
+      await wait(1000);
+      setSeatState("mayor", "ready");
+
+      const verdict = demoVerdict(question, tasks);
+      showVerdict(verdict);
+      addEvent("verdict_ready", "<strong>Mayor</strong> issued a synthesized recommendation.", "verdict");
+      addEvent("done", "Session complete. <em>Demo mode — connect the API for live deliberation.</em>", "verdict");
+    }
+
+    function pickExperts(question, n) {
+      const q = question.toLowerCase();
+      const scores = COMMITTEE.map(m => {
+        let s = 0;
+        const keywords = {
+          developer: ["build", "parcel", "zoning", "housing", "warehouse", "develop", "lot"],
+          transportation: ["bike", "lane", "traffic", "transit", "parking", "road", "street"],
+          environmentalist: ["flood", "climate", "green", "environment", "storm"],
+          economist: ["cost", "budget", "affordable", "tax", "revenue", "fiscal"],
+          attorney: ["legal", "variance", "rezon", "code", "process"],
+          resident_advocate: ["resident", "neighbor", "displacement", "equity", "affordable"],
+          public_works: ["sewer", "water", "stormwater", "infrastructure", "pipe"],
+          energy: ["grid", "utility", "energy", "electric", "gas station", "power"],
+        };
+        (keywords[m.domain] || []).forEach(kw => { if (q.includes(kw)) s += 2; });
+        return { domain: m.domain, score: s + Math.random() };
+      });
+      scores.sort((a, b) => b.score - a.score);
+      const picked = scores.slice(0, n).map(s => s.domain);
+      if (!picked.includes("attorney")) picked[picked.length - 1] = "attorney";
+      return picked;
+    }
+
+    function demoTools(domain) {
+      const map = {
+        developer: ["query_zoning", "query_parcels"],
+        transportation: ["query_traffic_counts", "search_documents"],
+        environmentalist: ["query_flood_zone", "query_elevation"],
+        economist: ["search_documents", "query_budget"],
+        attorney: ["search_documents", "web_search"],
+        resident_advocate: ["query_census", "web_search"],
+        public_works: ["query_utilities", "search_documents"],
+        energy: ["query_grid_capacity", "search_documents"],
+      };
+      return map[domain] || ["search_documents"];
+    }
+
+    function demoBrief(domain, question) {
+      const briefs = {
+        developer: { headline: "R-3 zoning permits multifamily by-right up to 4 stories.", stance: "Support with conditions", stanceClass: "support" },
+        transportation: { headline: "Peak-hour trips would exceed Level of Service D thresholds.", stance: "Oppose unless mitigated", stanceClass: "oppose" },
+        environmentalist: { headline: "Site sits outside the 100-year floodplain but in a heat island.", stance: "Support with conditions", stanceClass: "support" },
+        economist: { headline: "Project generates net-positive tax revenue over 10 years.", stance: "Support", stanceClass: "support" },
+        attorney: { headline: "By-right use; no rezoning required. Design review applies.", stance: "Support", stanceClass: "support" },
+        resident_advocate: { headline: "12% of nearby renters are cost-burdened; monitor displacement.", stance: "Neutral", stanceClass: "neutral" },
+        public_works: { headline: "Water main capacity adequate; sewer upgrade likely needed.", stance: "Support with conditions", stanceClass: "support" },
+        energy: { headline: "Grid transformer at 78% load; new service requires upgrade.", stance: "Oppose unless mitigated", stanceClass: "oppose" },
+      };
+      return briefs[domain] || { headline: "Brief filed.", stance: "Neutral", stanceClass: "neutral" };
+    }
+
+    function demoDebate(domains, question) {
+      return [
+        `<strong>Transportation</strong> objects to <strong>Developer</strong>'s trip estimate — cites 2023 counts showing 18% higher PM peak volume.`,
+        `<strong>Developer</strong> concedes trip generation may be high but notes shared-parking reduction is available under code §4.2.`,
+        `<strong>Energy</strong> raises a blocking concern: transformer upgrade timeline is 14–18 months.`,
+        `<strong>Public Works</strong> agrees with <strong>Energy</strong> on timeline risk but estimates sewer work at 6 months.`,
+        `<strong>Resident Advocate</strong> demands community-benefit agreement with affordability set-aside.`,
+        `<strong>Attorney</strong> notes CBAs are policy, not statutory — recommend as condition, not requirement.`,
+      ];
+    }
+
+    function demoVerdict(question, domains) {
+      const q = question.toLowerCase();
+      let recommendation = "Proceed with a mixed-use development, subject to conditions.";
+      if (q.includes("gas station")) {
+        recommendation = "Deny the gas station; rezoning would be required and is inconsistent with the comp plan.";
+      } else if (q.includes("bike")) {
+        recommendation = "Approve protected bike lanes with a phased rollout and parking-impact mitigation.";
+      }
+      return {
+        recommendation,
+        rationale: "The committee found sufficient alignment on feasibility and fiscal impact, but unresolved infrastructure timelines and equity concerns require binding conditions before approval.",
+        key_tradeoffs: [
+          "Development potential vs. transportation capacity at peak hours",
+          "Near-term tax revenue vs. 14–18 month utility upgrade delay",
+          "Housing supply gains vs. displacement risk for cost-burdened renters",
+        ],
+        conditions: [
+          "Complete sewer and electrical infrastructure study before site plan approval",
+          "Traffic impact mitigation plan with measurable LOS targets",
+          "Affordability monitoring report at 12 and 24 months",
+        ],
+        next_steps: [
+          "Schedule design review hearing",
+          "Commission infrastructure capacity study",
+          "Hold neighborhood workshop within 30 days",
+        ],
+        confidence: "medium",
+      };
+    }
+
+    init();
+  </script>
+</body>
+</html>

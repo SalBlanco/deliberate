@@ -13,3 +13,8 @@ dist/
 # Cached source pulls and generated transcripts
 data/cache/
 data/sessions/
+
+.cursor/
+.deploy_payload.json
+
+_to_delete/
