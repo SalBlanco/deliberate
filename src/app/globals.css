@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+:root {
+  --bg-deep: #0b1220;
+  --bg-panel: #111827;
+  --bg-elevated: #1a2332;
+  --border: #2a3548;
+  --text-primary: #e8edf4;
+  --text-muted: #8b9bb4;
+  --gold: #c9a227;
+  --gold-dim: #8a7020;
+  --for: #2d6a4f;
+  --against: #9b2335;
+  --neutral: #4a5568;
+}
+
+@theme inline {
+  --color-bg-deep: var(--bg-deep);
+  --color-bg-panel: var(--bg-panel);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-border: var(--border);
+  --color-text-primary: var(--text-primary);
+  --color-text-muted: var(--text-muted);
+  --color-gold: var(--gold);
+  --color-gold-dim: var(--gold-dim);
+  --color-for: var(--for);
+  --color-against: var(--against);
+  --color-neutral: var(--neutral);
+  --font-sans: var(--font-dm-sans);
+  --font-serif: var(--font-libre-baskerville);
+}
+
+body {
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* Full-window dot grid behind the committee graph */
+.committee-dotmap {
+  background-color: var(--bg-deep);
+  background-image:
+    radial-gradient(
+      ellipse 80% 70% at 50% 45%,
+      rgba(201, 162, 39, 0.04) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      rgba(139, 155, 180, 0.22) 0.75px,
+      transparent 0.75px
+    );
+  background-size: 100% 100%, 22px 22px;
+  background-position: center, center;
+}
+
+.committee-canvas::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 35%,
+    rgba(11, 18, 32, 0.55) 100%
+  );
+}
