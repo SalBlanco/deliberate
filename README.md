@@ -1,12 +1,12 @@
 # Deliberate — an AI City Hall
 
 A citizen asks a question about their city. A simulated city government answers it —
-with an orchestrator ("the Mayor"), eight domain experts who pull from their own data
-sources, a structured debate between them, and a synthesized final recommendation.
+with an orchestrator ("the Mayor"), eight domain experts who pull from their own
+official sources, a structured debate between them, and a synthesized final
+recommendation that names the trade-offs explicitly.
 
-Runs entirely on **open-source models**. Every call goes through an OpenAI-compatible
-endpoint, so vLLM, Ollama, llama.cpp, TGI, Together, Groq, Fireworks, and OpenRouter
-are all drop-in — you change `LLM_BASE_URL` and `LLM_MODEL`, not agent code.
+Runs on **Ollama** (local) or **Google's hosted Gemma** via the Gemini API.
+Switch with `LLM_PROVIDER`; the graph code never changes.
 
 ```
 Citizen's Request
@@ -15,8 +15,8 @@ Citizen's Request
 Mayor's Dispatch ─────────────► analyzes the question, decomposes it into
       │                          domain-scoped tasks for the committee
       ▼
-Expert Research  (parallel)  ── each expert queries its own databases,
-      │                          reports, and websites, then files a brief
+Expert Research  (parallel)  ── each expert searches its allowlisted official
+      │                          sources, then files a cited brief
       ▼
 Council Deliberation (rounds) ─ experts read each other's briefs, object,
       │                          concede, and surface trade-offs
@@ -37,86 +37,78 @@ Final Verdict ────────────────► Mayor synthesi
 | Public Works       | water, sewer, stormwater, solid waste capacity               |
 | Energy             | grid capacity, utility load, renewables, resilience          |
 
-## Designing for open models
-
-Three assumptions shaped the layout, all of them about capability spread across
-open-weight models rather than about any one model:
-
-1. **Structured output is negotiated, not assumed.** `llm/structured.py` implements
-   three strategies — server-side guided decoding (`json_schema`), plain JSON mode,
-   and a prompt-and-repair fallback that works on anything. Set `LLM_STRUCTURED_MODE`
-   to match your server; the agent code above it never changes.
-2. **Tool calling has a fallback.** Native OpenAI-style `tools` works on Qwen,
-   Mistral, Llama 3.x and friends, but quality varies. Set
-   `LLM_NATIVE_TOOL_CALLING=false` to switch every expert to the ReAct-style text
-   protocol in `council/protocol.py` instead.
-3. **Roles are separately sized.** The Mayor does the hard reasoning (decomposition,
-   synthesis) and wants your biggest model. The eight experts run in parallel and are
-   the main cost/latency lever, so `LLM_EXPERT_MODEL` can be much smaller.
-
-Reasonable starting points: `Qwen/Qwen3-32B` or `Llama-3.3-70B-Instruct` for the Mayor,
-`Qwen/Qwen3-8B` or `Mistral-Small-24B` for experts.
+Every finding must cite a URL the expert actually retrieved. Citations whose hosts
+are outside that seat's allowlist (or were never returned by search/fetch) are
+stripped before the brief reaches the Mayor.
 
 ## Layout
 
 ```
 src/cityhall/
-  config.py          settings, per-role model selection, jurisdiction defaults
-  schemas.py         every object that crosses a phase boundary
-  llm/
-    client.py        OpenAI-compatible async client: retries, concurrency, streaming
-    structured.py    schema enforcement across three server capability levels
-    tools.py         native tool-call loop + text-protocol fallback
-  pipeline.py        drives Dispatch → Research → Deliberation → Verdict
-  mayor/
-    dispatch.py      question → committee task list
-    verdict.py       briefs + debate → final recommendation
+  config.py          settings (provider, models, jurisdiction, debate shape)
+  schemas.py         objects that cross a phase boundary
+  models.py          mayor_llm() / expert_llm() for ollama | google
   council/
-    base.py          Expert: research() and respond() against one domain
-    registry.py      name → ExpertSpec lookup
-    protocol.py      text-based tool protocol for models without native calling
-    <domain>.py      one spec per committee member (mandate, sources, tools)
-  deliberation/
-    debate.py        multi-round cross-examination between experts
-  datasources/
-    base.py          DataSource protocol every connector implements
-    registry.py      which sources each domain is allowed to touch
-    arcgis.py        parcels, zoning, flood, elevation (Esri FeatureServer)
-    socrata.py       municipal open-data portals
-    census.py        ACS demographics and housing
-    documents.py     local corpus: comp plan, budget, CIP, annual reports
-    web.py           search + fetch, domain-scoped allowlists
-  tools/
-    definitions.py   JSON-schema tool specs exposed to each expert
-  prompts/           shared prompt templates (per-expert briefs live in council/)
-  api/               FastAPI app, routes, SSE transcript stream
-  store/             session transcript persistence
+    roster.py        the eight seats: mandate, lens, guidance
+  research/
+    sources.py       per-seat allowlists + host matching
+    tools.py         search_sources / fetch_page (allowlist-enforced)
+  graph/
+    state.py         CouncilState + Send payloads
+    nodes.py         dispatch, expert, debate, verdict
+    build.py         LangGraph wiring (parallel fan-out via Send)
+  __main__.py        CLI
+  api/               FastAPI scaffold (not wired yet)
+  datasources/       planned ArcGIS / Socrata / Census connectors (stubs)
+  prompts/           earlier prompt drafts; live prompts live in graph/nodes.py
+  store/             session persistence scaffold (not wired yet)
 ```
 
 ## Running it
 
-Serve a model (vLLM shown; Ollama and the hosted providers work the same way):
-
 ```bash
-vllm serve Qwen/Qwen3-32B --port 8000 --enable-auto-tool-choice --tool-call-parser hermes
-```
-
-Then:
-
-```bash
-python3 -m venv .venv && source .venv/bin/activate
+# Avoid Anaconda's channel ToS gate (conda-forge only):
+conda create -n deliberate -y --override-channels -c conda-forge \
+    python=3.12 "httpx>=0.27" "pydantic>=2.9" "lxml>=5.0"
+conda activate deliberate
 pip install -e ".[dev]"
-cp .env.example .env      # point LLM_BASE_URL at your server
-uvicorn cityhall.api.app:app --reload --port 8080
+
+cp .env.example .env
+
+ollama pull llama3.1:8b          # or whatever MAYOR_MODEL / EXPERT_MODEL you set
+
+PYTHONPATH=src python -m cityhall "Where in Hialeah are we most at risk for seasonal flooding?"
+PYTHONPATH=src python -m cityhall "What should we build on this empty downtown parcel?" \
+    --location "Palm Ave & E 4th St" -v
 ```
 
+Override models per run without editing config:
+
 ```bash
-curl -N localhost:8080/api/deliberate \
-  -H 'content-type: application/json' \
-  -d '{"question": "What should we build on this empty downtown parcel?"}'
+MAYOR_MODEL=llama3.1:8b EXPERT_MODEL=llama3.1:8b DEBATE_ROUNDS=0 \
+  PYTHONPATH=src python -m cityhall "..."
+```
+
+Hosted Gemma instead of Ollama:
+
+```bash
+# .env: LLM_PROVIDER=google, GOOGLE_API_KEY=...
+PYTHONPATH=src python scripts/check_provider.py
+PYTHONPATH=src python -m cityhall "..."
+```
+
+Ollama serializes requests by default, which silently defeats the 8-way fan-out.
+Set these on the server before a real run:
+
+```bash
+OLLAMA_NUM_PARALLEL=8
+OLLAMA_MAX_LOADED_MODELS=2
+OLLAMA_KEEP_ALIVE=-1
 ```
 
 ## Status
 
-Scaffold. Every module has its contract defined; bodies marked `TODO` are unimplemented.
-Start with `pipeline.py` — it names every seam in the system.
+Runnable LangGraph MVP: dispatch → parallel research → N debate rounds → verdict,
+with allowlisted web search against Hialeah / Miami-Dade / federal publishers of
+record. Pre-indexed GIS / zoning / budget / Census connectors under `datasources/`
+and the FastAPI SSE surface under `api/` are still stubs.
